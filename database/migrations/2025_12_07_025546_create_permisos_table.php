@@ -11,9 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('teses', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+        Schema::create('permisos', function (Blueprint $table) {
+            $table->increments('id_permiso');
+            $table->string('clave', 100)->unique();
+            $table->string('nombre', 150);
+            $table->string('descripcion', 255)->nullable();
         });
     }
 
@@ -22,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('teses');
+        Schema::dropIfExists('permisos');
     }
 };

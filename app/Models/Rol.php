@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Rol extends Model
 {
-    protected $table = 'Roles';
+    protected $table = 'roles';
     protected $primaryKey = 'id_rol';
     public $timestamps = false;
 
@@ -15,5 +15,9 @@ class Rol extends Model
     public function usuarios()
     {
         return $this->hasMany(Usuario::class, 'id_rol');
+    }
+
+    public function permisos() {
+        return $this->belongsToMany(Permiso::class, 'rol_permiso', 'id_rol', 'id_permiso');
     }
 }
